@@ -112,6 +112,12 @@ const drinkingGames: Item[] = [
   { title: "텔레파시 게임", href: "/tools/telepathy-game", emoji: "🧠", desc: "찐친이면 같은 답 나옴" },
   { title: "사다리 타기", href: "/tools/ladder-game", emoji: "🧪", desc: "결정 못 하면 사다리행" },
   { title: "밸런스 게임", href: "/tools/balance-game", emoji: "⚖️", desc: "평생 하나만 골라야 한다면" },
+  { title: "왕게임", href: "/tools/king-game", emoji: "👑", desc: "왕이 시키면 번호가 한다" },
+  { title: "당연하지 게임", href: "/tools/of-course-game", emoji: "😤", desc: "뭐라 해도 \"당연하지!\"" },
+  { title: "귓속말 게임", href: "/tools/whisper-game", emoji: "🤫", desc: "질문은 비밀, 이름만 공개" },
+  { title: "만약에 게임", href: "/tools/what-if-game", emoji: "💭", desc: "만약에 ~라면 어떡할래?" },
+  { title: "이구동성 게임", href: "/tools/four-syllable-game", emoji: "📣", desc: "네 글자를 동시에 외쳐라" },
+  { title: "아이스브레이킹 질문", href: "/tools/icebreaker-questions", emoji: "🧊", desc: "어색한 첫 5분을 깨는 질문" },
   { title: "취향 월드컵", href: "/tools/ideal-type-worldcup", emoji: "🏆", desc: "내 취향 최종 우승자는?" },
 ];
 
