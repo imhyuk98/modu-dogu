@@ -224,6 +224,24 @@ export default function TruthOrDarePage() {
 
       <section className="mt-10 space-y-6">
         <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">진실게임 질문 모음 {TRUTH_QUESTIONS.length}개</h2>
+          <p className="text-gray-600 leading-relaxed mb-3">
+            진실게임에서 바로 읽어 줄 수 있는 질문 목록입니다. 친구, 커플, 술자리 모임에서 분위기에 맞는 진실게임 질문을 골라 쓰세요.
+          </p>
+          <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-600">
+            {TRUTH_QUESTIONS.map((question) => <li key={question}>{question}</li>)}
+          </ol>
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">도전 미션 모음 {DARE_MISSIONS.length}개</h2>
+          <p className="text-gray-600 leading-relaxed mb-3">
+            진실 대신 도전을 고른 사람에게 줄 미션 목록입니다. 준비물 없이 그 자리에서 할 수 있는 벌칙 위주입니다.
+          </p>
+          <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-600">
+            {DARE_MISSIONS.map((mission) => <li key={mission}>{mission}</li>)}
+          </ol>
+        </div>
+        <div>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">진실 or 도전이란?</h2>
           <p className="text-gray-600 leading-relaxed">
             진실 or 도전(Truth or Dare)은 전 세계적으로 사랑받는 파티 게임입니다.

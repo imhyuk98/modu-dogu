@@ -799,6 +799,20 @@ export default function ChosungQuizPage() {
       {/* ── SEO Section ── */}
       <section className="mt-12 space-y-6 text-gray-700 text-sm leading-relaxed">
         <h2 className="text-xl font-bold text-gray-900">
+          초성 게임 제시어 모음 {Object.values(WORDS_DB).reduce((sum, words) => sum + words.length, 0)}개
+        </h2>
+        <p>
+          초성 게임에서 바로 쓸 수 있는 제시어를 주제별로 정리했습니다. 괄호 안은 문제로 낼 초성입니다.
+          초성만 불러 주고 단어를 맞히게 하면 됩니다.
+        </p>
+        {CATEGORIES.map((cat) => (
+          <div key={cat}>
+            <h3 className="font-semibold text-gray-900">{cat} 초성 게임 제시어 {WORDS_DB[cat].length}개</h3>
+            <p className="mt-1">{WORDS_DB[cat].map((entry) => `${entry.word}(${entry.chosung})`).join(", ")}</p>
+          </div>
+        ))}
+
+        <h2 className="text-xl font-bold text-gray-900">
           초성 퀴즈란?
         </h2>
         <p>

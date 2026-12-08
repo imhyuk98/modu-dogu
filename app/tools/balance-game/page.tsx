@@ -523,6 +523,27 @@ export default function BalanceGamePage() {
       <section className="mt-10 space-y-6">
         <div>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">
+            밸런스게임 질문 모음 {QUESTIONS.length}개
+          </h2>
+          <p className="text-gray-600 leading-relaxed mb-4">
+            친구, 커플, 직장 동료와 바로 쓸 수 있는 밸런스게임 질문을 주제별로 정리했습니다. 둘 중 하나를 고르고 이유를 말해 보세요.
+          </p>
+          <div className="space-y-5">
+            {CATEGORIES.filter((category) => category.key !== "all").map((category) => {
+              const items = QUESTIONS.filter((question) => question.category === category.key);
+              return (
+                <div key={category.key}>
+                  <h3 className="font-medium text-gray-900 mb-2">{category.label} 밸런스게임 질문 {items.length}개</h3>
+                  <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-600">
+                    {items.map((question) => <li key={question.optionA}>{question.optionA} vs {question.optionB}</li>)}
+                  </ol>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">
             밸런스 게임이란?
           </h2>
           <p className="text-gray-600 leading-relaxed">
