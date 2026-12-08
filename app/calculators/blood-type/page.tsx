@@ -64,12 +64,37 @@ const bloodTypeColors: Record<BloodType, { bg: string; bar: string; text: string
 
 const bloodTypes: BloodType[] = ["A", "B", "O", "AB"];
 
+type Rh = "+" | "-";
+const rhTypes: Rh[] = ["+", "-"];
+
+const parentCombos: Array<[BloodType, BloodType]> = [
+  ["A", "A"], ["A", "B"], ["A", "O"], ["A", "AB"], ["B", "B"],
+  ["B", "O"], ["B", "AB"], ["O", "O"], ["O", "AB"], ["AB", "AB"],
+];
+const comboResults = parentCombos.map(([first, second]) => ({ first, second, result: calculateBloodType(first, second) }));
+
+const genotypeRows: Array<{ type: BloodType; genotype: string; note: string }> = [
+  { type: "A", genotype: "AA 또는 AO", note: "AO인 경우 자녀에게 O 유전자를 물려줄 수 있습니다." },
+  { type: "B", genotype: "BB 또는 BO", note: "BO인 경우 자녀에게 O 유전자를 물려줄 수 있습니다." },
+  { type: "O", genotype: "OO", note: "O 유전자만 물려줍니다." },
+  { type: "AB", genotype: "AB", note: "A 또는 B 유전자 중 하나를 물려줍니다." },
+];
+
+function describeRh(father: Rh, mother: Rh) {
+  if (father === "-" && mother === "-") return "부모가 모두 Rh-이면 자녀도 Rh-입니다.";
+  if (father === "+" && mother === "+") return "자녀는 대부분 Rh+입니다. 부모가 둘 다 Rh- 유전자를 하나씩 숨기고 있는 경우에만 Rh- 자녀가 태어날 수 있습니다.";
+  return "자녀는 Rh+ 또는 Rh- 모두 가능합니다. Rh+인 부모가 Rh- 유전자를 하나 가지고 있으면 Rh- 자녀가 태어날 수 있습니다.";
+}
+
 export default function BloodTypeCalculator() {
   const measurement = useToolMeasurement("blood-type");
   const [father, setFather] = useState<BloodType>("A");
   const [mother, setMother] = useState<BloodType>("B");
   const [result, setResult] = useState<Record<BloodType, number> | null>(null);
   const [copied, setCopied] = useState(false);
+  const [fatherRh, setFatherRh] = useState<Rh>("+");
+  const [motherRh, setMotherRh] = useState<Rh>("+");
+  const [childType, setChildType] = useState<BloodType>("O");
 
   const handleCalculate = () => {
     setResult(calculateBloodType(father, mother));
@@ -152,6 +177,28 @@ export default function BloodTypeCalculator() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Rh식 혈액형 */}
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {([["아빠", fatherRh, setFatherRh], ["엄마", motherRh, setMotherRh]] as const).map(([label, value, setValue]) => (
+            <div key={label}>
+              <span className="block text-sm font-medium text-gray-700 mb-2">{label} Rh식 (선택)</span>
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label={`${label} Rh식 혈액형`}>
+                {rhTypes.map((rh) => (
+                  <button
+                    key={`${label}-${rh}`}
+                    type="button"
+                    aria-pressed={value === rh}
+                    onClick={() => setValue(rh)}
+                    className={`py-2 rounded-lg font-bold transition-all ${value === rh ? "bg-gray-800 text-white shadow-md" : "bg-gray-100 text-gray-600 hover:shadow-sm"}`}
+                  >
+                    Rh{rh}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* 선택 요약 */}
@@ -249,6 +296,13 @@ export default function BloodTypeCalculator() {
             </div>
           </div>
 
+          <div className="px-6 pb-6">
+            <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+              <p className="text-sm font-semibold text-gray-900">Rh식: 아빠 Rh{fatherRh} + 엄마 Rh{motherRh}</p>
+              <p className="mt-1 text-sm text-gray-600">{describeRh(fatherRh, motherRh)}</p>
+            </div>
+          </div>
+
           {/* 안내 문구 */}
           <div className="px-6 pb-6">
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
@@ -260,6 +314,43 @@ export default function BloodTypeCalculator() {
           </div>
         </div>
       )}
+
+      {/* 자녀 혈액형으로 부모 조합 찾기 */}
+      <div className="calc-card p-6 mt-6">
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">자녀 혈액형으로 부모 조합 찾기</h2>
+        <p className="text-sm text-gray-500 mb-4">자녀의 혈액형을 고르면 그 혈액형이 나올 수 있는 부모 조합과 나올 수 없는 조합을 보여드립니다.</p>
+        <div className="grid grid-cols-4 gap-2" role="group" aria-label="자녀 혈액형">
+          {bloodTypes.map((bt) => (
+            <button
+              key={`child-${bt}`}
+              type="button"
+              aria-pressed={childType === bt}
+              onClick={() => setChildType(bt)}
+              className={`py-3 rounded-lg font-bold text-lg transition-all ${childType === bt ? `${bloodTypeColors[bt].bar} text-white shadow-md` : `${bloodTypeColors[bt].bg} ${bloodTypeColors[bt].text} hover:shadow-sm`}`}
+            >
+              {bt}형
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <h3 className="font-medium text-gray-900 mb-2">{childType}형 자녀가 가능한 부모 조합</h3>
+            <ul className="space-y-1 text-gray-600">
+              {comboResults.filter((combo) => combo.result[childType] > 0).map((combo) => (
+                <li key={`${combo.first}-${combo.second}`}>{combo.first}형 × {combo.second}형 ({combo.result[childType]}%)</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-medium text-gray-900 mb-2">{childType}형 자녀가 나올 수 없는 조합</h3>
+            <ul className="space-y-1 text-gray-600">
+              {comboResults.filter((combo) => combo.result[childType] === 0).map((combo) => (
+                <li key={`${combo.first}-${combo.second}`}>{combo.first}형 × {combo.second}형</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
 
       {/* SEO 콘텐츠 */}
       <section className="mt-12 space-y-8">
@@ -275,28 +366,68 @@ export default function BloodTypeCalculator() {
 
         <div>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">부모 혈액형 조합표</h2>
+          <p className="text-gray-600 leading-relaxed mb-3">
+            부모 혈액형 10가지 조합별로 자녀에게 나올 수 있는 혈액형과 확률입니다. 아빠와 엄마의 혈액형을 서로 바꿔도 결과는 같습니다.
+          </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-gray-50">
                   <th className="text-left py-2 px-3 border border-gray-200">부모 조합</th>
-                  <th className="text-center py-2 px-3 border border-gray-200">가능한 자녀 혈액형</th>
+                  <th className="text-center py-2 px-3 border border-gray-200">A형</th>
+                  <th className="text-center py-2 px-3 border border-gray-200">B형</th>
+                  <th className="text-center py-2 px-3 border border-gray-200">O형</th>
+                  <th className="text-center py-2 px-3 border border-gray-200">AB형</th>
                 </tr>
               </thead>
               <tbody className="text-gray-600">
-                <tr><td className="py-2 px-3 border border-gray-200">A x A</td><td className="text-center py-2 px-3 border border-gray-200">A, O</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">A x B</td><td className="text-center py-2 px-3 border border-gray-200">A, B, O, AB</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">A x O</td><td className="text-center py-2 px-3 border border-gray-200">A, O</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">A x AB</td><td className="text-center py-2 px-3 border border-gray-200">A, B, AB</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">B x B</td><td className="text-center py-2 px-3 border border-gray-200">B, O</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">B x O</td><td className="text-center py-2 px-3 border border-gray-200">B, O</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">B x AB</td><td className="text-center py-2 px-3 border border-gray-200">A, B, AB</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">O x O</td><td className="text-center py-2 px-3 border border-gray-200">O</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">O x AB</td><td className="text-center py-2 px-3 border border-gray-200">A, B</td></tr>
-                <tr><td className="py-2 px-3 border border-gray-200">AB x AB</td><td className="text-center py-2 px-3 border border-gray-200">A, B, AB</td></tr>
+                {comboResults.map((combo) => (
+                  <tr key={`${combo.first}-${combo.second}`}>
+                    <td className="py-2 px-3 border border-gray-200">{combo.first}형 × {combo.second}형</td>
+                    {bloodTypes.map((bt) => (
+                      <td key={bt} className="text-center py-2 px-3 border border-gray-200">{combo.result[bt] > 0 ? `${combo.result[bt]}%` : "불가"}</td>
+                    ))}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
+          <p className="text-gray-500 text-sm mt-3">
+            확률은 A형을 AA·AO, B형을 BB·BO 유전자형이 같은 비율이라고 가정해 계산한 참고값입니다. 부모의 실제 유전자형을 알면 확률이 달라집니다. 예를 들어 AO형 아빠와 BO형 엄마라면 A·B·O·AB형이 각각 25%입니다.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">혈액형별 유전자형</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="text-left py-2 px-3 border border-gray-200">혈액형</th>
+                  <th className="text-left py-2 px-3 border border-gray-200">유전자형</th>
+                  <th className="text-left py-2 px-3 border border-gray-200">자녀에게 물려주는 유전자</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-600">
+                {genotypeRows.map((row) => (
+                  <tr key={row.type}>
+                    <td className="py-2 px-3 border border-gray-200 font-medium">{row.type}형</td>
+                    <td className="py-2 px-3 border border-gray-200">{row.genotype}</td>
+                    <td className="py-2 px-3 border border-gray-200">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-3">Rh식 혈액형 유전</h2>
+          <p className="text-gray-600 leading-relaxed">
+            Rh식 혈액형은 ABO식과 따로 유전됩니다. Rh+ 유전자가 Rh- 유전자에 대해 우성이어서, Rh- 유전자를 양쪽 부모에게서 하나씩 모두 받아야 Rh-가 됩니다.
+            그래서 부모가 모두 Rh+여도 두 사람이 Rh- 유전자를 하나씩 가지고 있으면 Rh- 자녀가 태어날 수 있고, 부모가 모두 Rh-이면 자녀도 Rh-입니다.
+            엄마가 Rh-이고 아기가 Rh+일 수 있는 경우에는 임신 중 산부인과에서 별도 관리를 안내하므로 진료 시 Rh식 혈액형을 알려 주세요.
+          </p>
         </div>
 
         <div>
@@ -309,6 +440,14 @@ export default function BloodTypeCalculator() {
             <div>
               <h3 className="font-medium text-gray-900">AB형 부모에게서 O형 자녀가 나올 수 있나요?</h3>
               <p className="text-gray-600 text-sm mt-1">일반적으로 불가능합니다. AB형 부모는 A와 B 유전자를 각각 하나씩 가지고 있어 O 유전자를 물려줄 수 없습니다. 단, 극히 드문 시스AB형의 경우 예외가 있을 수 있습니다.</p>
+            </div>
+            <div>
+              <h3 className="font-medium text-gray-900">A형과 B형 부모에게서 O형 자녀가 나올 수 있나요?</h3>
+              <p className="text-gray-600 text-sm mt-1">네, 가능합니다. 아빠가 AO, 엄마가 BO 유전자형이면 두 사람에게서 O 유전자를 하나씩 받아 O형(OO) 자녀가 태어날 수 있습니다. A형 부모끼리, B형 부모끼리도 같은 이유로 O형 자녀가 가능합니다.</p>
+            </div>
+            <div>
+              <h3 className="font-medium text-gray-900">부모 혈액형과 맞지 않는 결과가 나오면 어떻게 하나요?</h3>
+              <p className="text-gray-600 text-sm mt-1">과거 검사 결과가 잘못 기록됐거나 시스AB형·봄베이형 같은 드문 혈액형일 수 있습니다. 이 혈액형 계산기는 일반적인 ABO 유전 원리만 다루므로, 정확한 확인은 병원이나 혈액원의 정밀 검사를 받으세요.</p>
             </div>
             <div>
               <h3 className="font-medium text-gray-900">Rh 혈액형은 어떻게 되나요?</h3>

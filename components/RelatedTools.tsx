@@ -61,7 +61,7 @@ const allItems: Record<string, { title: string; href: string; category: string }
   "reaction-test": { title: "반응속도 테스트", href: "/tools/reaction-test", category: "게임" },
   "color-blind-test": { title: "색맹 테스트", href: "/tools/color-blind-test", category: "게임" },
   "memory-game": { title: "기억력 테스트", href: "/tools/memory-game", category: "게임" },
-  "couple-dday": { title: "커플 D-day 계산기", href: "/calculators/couple-dday", category: "재미" },
+  "couple-dday": { title: "커플 디데이 계산기", href: "/calculators/couple-dday", category: "재미" },
   "psychology-test": { title: "심리테스트", href: "/tools/psychology-test", category: "재미" },
   "balance-game": { title: "밸런스 게임", href: "/tools/balance-game", category: "재미" },
   saju: { title: "간단 오행 성향 테스트", href: "/calculators/saju", category: "재미" },

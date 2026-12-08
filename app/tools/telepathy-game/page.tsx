@@ -94,6 +94,8 @@ const TOPICS: Topic[] = [
   { category: "추상", question: "도전 하면?" },
 ];
 
+const TOPIC_CATEGORIES = Array.from(new Set(TOPICS.map((topic) => topic.category)));
+
 const CATEGORY_COLORS: Record<string, string> = {
   음식: "from-orange-400 to-red-500",
   연예인: "from-pink-400 to-purple-500",
@@ -633,14 +635,19 @@ export default function TelepathyGamePage() {
           음식 12개, 연예인·장소·브랜드·생활·추상 주제 각 10개를 제공합니다.
           치킨 브랜드, 여행지, 색깔처럼 답하기 쉬운 주제부터 사랑·우정처럼 서로의 생각을 알아보는 주제까지 섞여 있습니다.
         </p>
-        <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-purple-900 sm:grid-cols-3">
-          <li className="rounded-lg bg-white px-3 py-2">음식 12개</li>
-          <li className="rounded-lg bg-white px-3 py-2">연예인 10개</li>
-          <li className="rounded-lg bg-white px-3 py-2">장소 10개</li>
-          <li className="rounded-lg bg-white px-3 py-2">브랜드 10개</li>
-          <li className="rounded-lg bg-white px-3 py-2">생활 10개</li>
-          <li className="rounded-lg bg-white px-3 py-2">추상 10개</li>
-        </ul>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {TOPIC_CATEGORIES.map((category) => {
+            const items = TOPICS.filter((topic) => topic.category === category);
+            return (
+              <div key={category} className="rounded-lg bg-white px-4 py-3">
+                <h3 className="text-sm font-semibold text-purple-900">{category} 제시어 {items.length}개</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-600">
+                  {items.map((topic) => <li key={topic.question}>{topic.question}</li>)}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       {/* ───── SEO Section ───── */}
