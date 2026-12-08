@@ -122,6 +122,8 @@ const CATEGORIES: { label: Category; emoji: string; color: string }[] = [
   { label: "19금", emoji: "🔞", color: "bg-red-500" },
 ];
 
+const LISTED_CATEGORIES: Array<Exclude<Category, "전체" | "19금">> = ["재미", "연애", "성격", "술자리"];
+
 const CARD_COLORS = [
   "from-violet-500 to-purple-600",
   "from-pink-500 to-rose-600",
@@ -396,6 +398,27 @@ export default function ImageGamePage() {
 
         {/* SEO section */}
         <section className="mt-12 space-y-8">
+          <div>
+            <h2 className="text-xl font-semibold text-gray-900 mb-3">이미지 게임 질문 모음</h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              바로 읽어 줄 수 있는 이미지게임 질문을 주제별로 정리했습니다. 술자리, 친구 모임, 엠티, 회식에서 분위기에 맞는 질문을 골라 쓰세요.
+              카드로 한 장씩 넘겨 보려면 위의 &quot;질문 바로 보기&quot;를 누르면 됩니다.
+            </p>
+            <div className="space-y-6">
+              {LISTED_CATEGORIES.map((category) => {
+                const items = QUESTIONS.filter((question) => question.category === category);
+                return (
+                  <div key={category}>
+                    <h3 className="font-medium text-gray-900 mb-2">{category} 이미지 게임 질문 {items.length}개</h3>
+                    <ol className="list-decimal space-y-1 pl-5 text-sm text-gray-600">
+                      {items.map((question) => <li key={question.text}>{question.text}</li>)}
+                    </ol>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           <div>
             <h2 className="text-xl font-semibold text-gray-900 mb-3">이미지 게임이란?</h2>
             <p className="text-gray-600 leading-relaxed">

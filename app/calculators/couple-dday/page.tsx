@@ -160,7 +160,7 @@ export default function CoupleDdayCalculator() {
   return (
     <div className="py-6">
       <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2 tracking-tight">
-        <span className="text-pink-500">&#x1F497;</span> 커플 D-day 계산기
+        <span className="text-pink-500">&#x1F497;</span> 커플 디데이 계산기
       </h1>
       <p className="text-gray-500 mb-8">
         사귄 날짜를 입력하면 함께한 일수와 다가오는 기념일을 알려드려요.
@@ -341,10 +341,10 @@ export default function CoupleDdayCalculator() {
       <section className="mt-12 space-y-8">
         <div>
           <h2 className="text-xl font-semibold text-gray-900 mb-3">
-            커플 D-day 계산기란?
+            커플 디데이 계산기란?
           </h2>
           <p className="text-gray-600 leading-relaxed">
-            커플 D-day 계산기는 연인과 사귄 날짜를 입력하면 오늘까지 함께한
+            커플 디데이 계산기(커플 D-day 계산기)는 연인과 사귄 날짜를 입력하면 오늘까지 함께한
             일수와 다가오는 기념일(100일, 200일, 300일, 500일, 1000일, 1주년~10주년)을
             자동으로 계산해주는 도구입니다. 각 기념일의 정확한 날짜와 요일, 남은
             일수를 한눈에 확인할 수 있습니다.

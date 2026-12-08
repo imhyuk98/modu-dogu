@@ -122,7 +122,7 @@ export default function HousingSubscriptionCalculator() {
     <div className="py-6">
       <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2 tracking-tight">청약 점수 계산기</h1>
       <p className="text-gray-500 mb-8">
-        무주택기간, 부양가족수, 본인·배우자 청약통장 가입기간을 선택하면 민영주택 일반공급 가점(최대 84점)을 계산합니다.
+        청약 가점 계산기입니다. 무주택기간, 부양가족수, 본인·배우자 청약통장 가입기간을 선택하면 민영주택 일반공급 가점(최대 84점)을 계산합니다.
       </p>
 
       {/* 입력 폼 */}
