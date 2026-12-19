@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-10-16",
+  "updatedAt": "2026-12-19",
   "gasoline": {
-    "price": 1856,
-    "diff": 0.1
+    "price": 1816,
+    "diff": -1.9
   },
   "diesel": {
-    "price": 1843,
-    "diff": -0.1
+    "price": 1808,
+    "diff": -2.1
   },
   "lpg": {
-    "price": 1144,
-    "diff": 0
+    "price": 1178,
+    "diff": 0.1
   },
-  "tradeDate": "2026-10-16"
+  "tradeDate": "2026-12-19"
 }
